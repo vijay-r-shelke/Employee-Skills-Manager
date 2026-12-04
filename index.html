@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Employee Skills Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container">
+  <header class="page-header">
+    <div class="brand" aria-hidden="true">ES</div>
+    <div class="header-copy"><h1>Employee Skills Manager</h1><p>Manage employee skills and experience.</p></div>
+    <div class="header-actions">
+      <button type="button" class="btn primary" id="openAdd" aria-controls="addPanel" aria-expanded="false">Add Employee</button>
+      <button type="button" class="icon-btn" id="openSearch" aria-label="Open search and filter panel" aria-controls="searchPanel" aria-expanded="false" title="Search and filter employees">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="card hidden" id="addPanel" aria-labelledby="formTitle">
+    <div class="section-head"><div><h2 id="formTitle">Add Employee</h2><p>Enter employee details below.</p></div><span class="required-note">* Required fields</span></div>
+    <form id="employeeForm" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="employeeId">Employee ID <span>*</span></label><input id="employeeId" type="number" min="1" step="1" placeholder="e.g. 101" aria-describedby="employeeIdError"><small id="employeeIdError" class="error" aria-live="polite"></small></div>
+        <div class="field"><label for="employeeName">Employee Name <span>*</span></label><input id="employeeName" type="text" maxlength="50" placeholder="e.g. Asha Sharma" aria-describedby="employeeNameError"><small id="employeeNameError" class="error" aria-live="polite"></small></div>
+        <div class="field"><label for="employeeSkills">Skills <span>*</span></label><input id="employeeSkills" type="text" maxlength="250" placeholder="React, JavaScript, CSS" aria-describedby="skillsHint employeeSkillsError"><small id="skillsHint" class="hint">Separate skills with commas.</small><small id="employeeSkillsError" class="error" aria-live="polite"></small></div>
+        <div class="field"><label for="employeeExperience">Experience in years <span>*</span></label><input id="employeeExperience" type="number" min="0" max="60" step="0.5" placeholder="e.g. 5" aria-describedby="experienceHint employeeExperienceError"><small id="experienceHint" class="hint">Use 0.5-year increments.</small><small id="employeeExperienceError" class="error" aria-live="polite"></small></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="saveButton">Add Employee</button>
+        <button type="button" class="btn secondary" id="cancelButton" aria-label="Cancel adding employee and return to employee summary">Cancel</button>
+      </div>
+    </form>
+    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="searchPanel" aria-labelledby="searchTitle">
+    <div class="section-head">
+      <div><h2 id="searchTitle">Search &amp; Filter</h2><p>Find by ID, filter by skill, or sort by experience.</p></div>
+      <button type="button" class="close-btn" id="closeSearch" aria-label="Close search and filter panel" title="Close search and filter"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="toolbar">
+      <div class="field"><label for="findId">Search by employee ID</label><div class="inline"><input id="findId" type="number" min="1" step="1" placeholder="e.g. 2"><button type="button" class="btn secondary" id="findButton">Search</button></div></div>
+      <div class="field"><label for="skillFilter">Filter by skill</label><input id="skillFilter" type="search" placeholder="e.g. React"></div>
+      <div class="field"><label for="sortExperience">Sort by experience</label><select id="sortExperience"><option value="">Default order</option><option value="asc">Low to high</option><option value="desc">High to low</option></select></div>
+      <button type="button" class="btn api" id="apiButton">Simulate API Call</button>
+    </div>
+    <div id="searchMessage" class="search-message" role="status" aria-live="polite"></div>
+  </section>
+
+  <div id="mainContent">
+    <section class="summary" id="employeeSummary" aria-label="Employee summary" tabindex="-1">
+      <div><span>Total Employees</span><strong id="employeeCount">0</strong></div>
+      <div><span>Average Experience</span><strong id="averageExperience">0.0 years</strong></div>
+    </section>
+    <section class="card" id="employeesSection" aria-labelledby="employeesTitle" tabindex="-1">
+      <div class="section-head"><div><h2 id="employeesTitle">Employees</h2><p id="resultSummary"></p></div><button type="button" class="link-btn hidden" id="clearFilters">Clear filters</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Skills</th><th>Experience</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+      <div class="empty hidden" id="emptyState"><strong>No employees found.</strong></div>
+    </section>
+  </div>
+</main>
+
+<div class="dialog-backdrop hidden" id="deleteDialog">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDescription">
+    <h2 id="deleteTitle">Delete employee?</h2><p id="deleteDescription"></p>
+    <div class="dialog-actions"><button type="button" class="btn secondary" id="keepEmployee">Cancel</button><button type="button" class="btn danger" id="confirmDelete">Delete</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
